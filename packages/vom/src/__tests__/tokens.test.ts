@@ -109,6 +109,13 @@ describe("estimateTokens", () => {
     );
   });
 
+  it("detects Traditional Han when a piece starts with Latin text or punctuation", () => {
+    const simplified = "PDF这个关于商品退货政策的说明页面";
+    const traditional = "PDF這個關於商品退貨政策的說明頁面";
+    expect(estimateTokens(traditional)).toBeGreaterThan(estimateTokens(simplified));
+    expect(estimateTokens(`"${traditional}"`)).toBeGreaterThan(estimateTokens(`"${simplified}"`));
+  });
+
   it("costs VOM role words by their real token count", () => {
     expect(estimateLineTokens(" navigation")).toBeLessThan(estimateLineTokens(" menuitemcheckbox"));
     expect(estimateTokens("    @e1 navigation")).toBe(estimateTokens("    @e1 button"));

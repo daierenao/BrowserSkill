@@ -51,6 +51,7 @@ const ENGLISH_MIN_SHARE = 0.1;
 const TRADITIONAL_ONLY = new Set(
   "這個們為會說時開關選擇設資訊頁點錄載動號碼應該與對見後從際實現發經過還進給覺長間問題無來東車書電話網線讀寫請認識處檔畫視窗區單擊顯啟儲體驗證權據傳輸複製連結帳戶務歷種類標籤屬隱藏圖裝備註冊維護輕鬆試產專業學習師議並節員總統勢況環遠運氣燈萬億態濟術輯稱擁樣變價買賣廣層頭慣歡邊",
 );
+const TRADITIONAL_ONLY_RE = new RegExp(`[${[...TRADITIONAL_ONLY].join("")}]`);
 
 /**
  * VOM role and state words, with their o200k cost after a space. They are
@@ -153,14 +154,8 @@ function scanText(pieces: string[]): { english: boolean; traditional: boolean } 
       words++;
       if (piece.length - start <= 6 && ENGLISH_FUNCTION_WORDS.has(piece.slice(start).toLowerCase()))
         functionWords++;
-    } else if (!traditional && piece.charCodeAt(start) >= 0x3400) {
-      for (const ch of piece) {
-        if (TRADITIONAL_ONLY.has(ch)) {
-          traditional = true;
-          break;
-        }
-      }
     }
+    if (!traditional && TRADITIONAL_ONLY_RE.test(piece)) traditional = true;
   }
   return { english: words > 0 && functionWords / words >= ENGLISH_MIN_SHARE, traditional };
 }
